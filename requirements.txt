@@ -6,6 +6,5 @@ plotly
 plotly.express
 xlrd
 datetime
-os
 re
 pdfplumber
