@@ -80,7 +80,7 @@ if arquivo_enviado is not None:
 #                data=csv_dados,
 #                file_name=nome_saida,
 #                mime="text/csv",
-            st.dataframe(df)
+            st.dataframe(csv_dados)
             )
         else:
             st.warning(
