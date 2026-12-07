@@ -86,7 +86,7 @@ arquivo_enviado = st.file_uploader(
  #               "Nenhum item foi encontrado no PDF. Verifique se o layout do"
  #               " arquivo está correto."
  #           )
-st.dataframe(csv_dados)
+st.dataframe(csv_dados , use_container_width=True , hide_index=True)
 
     except Exception as e:
         st.error(f"Erro ao processar o arquivo: {e}")
