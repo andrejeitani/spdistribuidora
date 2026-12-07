@@ -1,4 +1,4 @@
-#import os
+import os
 import re
 import pandas as pd
 import pdfplumber
@@ -75,12 +75,11 @@ if arquivo_enviado is not None:
             nome_saida = f"{os.path.splitext(arquivo_enviado.name)[0]}.csv"
 
             # Botão de download direto no navegador
-#            st.download_button(
-#                label="⬇️ Baixar arquivo CSV",
-#                data=csv_dados,
-#                file_name=nome_saida,
-#                mime="text/csv",
-            st.dataframe(csv_dados)
+            st.download_button(
+                label="⬇️ Baixar arquivo CSV",
+                data=csv_dados,
+                file_name=nome_saida,
+                mime="text/csv",
             )
         else:
             st.warning(
