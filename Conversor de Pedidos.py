@@ -55,37 +55,38 @@ arquivo_enviado = st.file_uploader(
     "Selecione ou arraste o arquivo PDF", type=["pdf"]
 )
 
-if arquivo_enviado is not None:
-    try:
-        with st.spinner("Processando PDF..."):
-            df = extrair_pedido_intelbras(arquivo_enviado)
-
-        if not df.empty:
-            st.success(f"Sucesso! {len(df)} itens encontrados.")
-
-            # Mostra uma prévia da tabela direto na tela
-            st.dataframe(df, use_container_width=True)
+#if arquivo_enviado is not None:
+#    try:
+#        with st.spinner("Processando PDF..."):
+#            df = extrair_pedido_intelbras(arquivo_enviado)
+#
+#        if not df.empty:
+#            st.success(f"Sucesso! {len(df)} itens encontrados.")
+#
+#            # Mostra uma prévia da tabela direto na tela
+#            st.dataframe(df, use_container_width=True)
 
             # Converte a tabela para CSV em memória (UTF-8 com BOM para abrir acentos bem no Excel)
-            csv_dados = df.to_csv(index=False, sep=";", decimal=",").encode(
-                "utf-8-sig"
-            )
+#            csv_dados = df.to_csv(index=False, sep=";", decimal=",").encode(
+#                "utf-8-sig"
+#            )
 
             # Mantém o nome original do arquivo trocando apenas a extensão para .csv
-            nome_saida = f"{os.path.splitext(arquivo_enviado.name)[0]}.csv"
+ #           nome_saida = f"{os.path.splitext(arquivo_enviado.name)[0]}.csv"
 
             # Botão de download direto no navegador
-            st.download_button(
-                label="⬇️ Baixar arquivo CSV",
-                data=csv_dados,
-                file_name=nome_saida,
-                mime="text/csv",
-            )
-        else:
-            st.warning(
-                "Nenhum item foi encontrado no PDF. Verifique se o layout do"
-                " arquivo está correto."
-            )
+ #           st.download_button(
+ #               label="⬇️ Baixar arquivo CSV",
+ #               data=csv_dados,
+ #               file_name=nome_saida,
+ #               mime="text/csv",
+ #           )
+ #       else:
+ #           st.warning(
+ #               "Nenhum item foi encontrado no PDF. Verifique se o layout do"
+ #               " arquivo está correto."
+ #           )
+st.dataframe(csv_dados)
 
     except Exception as e:
         st.error(f"Erro ao processar o arquivo: {e}")
